@@ -1,0 +1,25 @@
+﻿services:
+  - type: web
+    name: sovannary-backend
+    env: docker
+    dockerfilePath: ./server/Dockerfile
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sovannary-db
+          property: connectionString
+      - key: JWT_SECRET
+        value: your_very_strong_jwt_secret_here
+      - key: TELEGRAM_BOT_TOKEN
+        value: your_telegram_bot_token
+      - key: TELEGRAM_STORE_OWNER_CHAT_ID
+        value: "1234567890"
+      - key: FRONTEND_URL
+        value: https://your-store.com
+
+databases:
+  - name: sovannary-db
+    databaseName: sovannary
+    user: postgres
